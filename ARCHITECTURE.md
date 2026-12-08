@@ -252,7 +252,7 @@ The deployment unit is the output of [NuciNotifications.API.csproj](NuciNotifica
 
 There is no database, queue, container manifest, service manifest, or repository-defined orchestration. The process retains configuration, logger, email service, and the SMTP adapter in memory; SMTP clients exist only for individual submissions. Functional email state is not persisted, although local log files create per-instance operational state. Multiple replicas would submit and log independently, with no shared delivery ledger or coordination.
 
-[dotnet.yml](.github/workflows/dotnet.yml) restores, compiles, and tests the solution on Ubuntu for pushes and pull requests to `master`. [release.sh](release.sh) downloads and executes a remote .NET 10 release script at invocation time; its packaging destination and deployment topology are not defined in this repository, and its unpinned remote content can vary independently.
+[dotnet.yml](.github/workflows/dotnet.yml) restores, compiles, and tests the solution on Ubuntu for pushes and pull requests to `master`. [security.yml](.github/workflows/security.yml) performs vulnerable-package detection and CodeQL analysis for C#. [github-release.yml](.github/workflows/github-release.yml) builds the self-contained release archives and attaches them to a published GitHub release; its packaging still delegates to a remotely hosted .NET release script, whose unpinned remote content can vary independently.
 
 | Concern | Current Design | Architectural Consequence |
 |---------|----------------|---------------------------|
@@ -261,7 +261,7 @@ There is no database, queue, container manifest, service manifest, or repository
 | Network | Inbound HTTP with HTTPS redirection and outbound TLS-enabled SMTP | Operators must configure certificates, proxy forwarding, DNS, firewall access, SMTP credentials, and relay permissions |
 | Scaling | No repository-defined coordination, queue, or shared mutable domain state | Replicas receive requests independently, create SMTP clients per submission, and retain separate log destinations |
 | Availability and recovery | The HTTP request waits for SMTP completion and retries | SMTP latency and outages directly consume request capacity; process termination loses in-progress operations |
-| Release automation | Local script delegates to a remotely hosted script | Reproducibility and deployment behaviour depend upon external script availability and content |
+| Release automation | Published-release workflow delegates to a remotely hosted script | Reproducibility depends upon external script availability and content; packaging and publication are repository-defined |
 
 ## 🛡️ Compatibility Contracts
 
@@ -323,7 +323,8 @@ The contract is synchronous `Send(MailMessage)`. Implementations must return onl
 | Logging vocabulary | [NuciNotifications.API/Logging](NuciNotifications.API/Logging) |
 | Unit tests | [NuciNotifications.API.UnitTests/Service/EmailServiceTests.cs](NuciNotifications.API.UnitTests/Service/EmailServiceTests.cs) |
 | Continuous integration | [.github/workflows/dotnet.yml](.github/workflows/dotnet.yml) |
-| Release delegation | [release.sh](release.sh) |
+| Security scanning | [.github/workflows/security.yml](.github/workflows/security.yml) |
+| Release automation | [.github/workflows/github-release.yml](.github/workflows/github-release.yml) |
 
 The root [Program.cs](Program.cs) is outside the API project directory and is not included by the project manifest or solution as a separate project. The runtime entry point is the file beneath `NuciNotifications.API`.
 

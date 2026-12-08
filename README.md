@@ -10,7 +10,6 @@ NuciNotifications API is a compact ASP.NET Core service that accepts authorised 
 
 ## 📑 Table of Contents
 
-- [Table of Contents](#table-of-contents)
 - [Capabilities](#capabilities)
 - [Usage](#usage)
 - [Known Limitations](#known-limitations)
@@ -37,8 +36,10 @@ NuciNotifications API is a compact ASP.NET Core service that accepts authorised 
   - [Run](#run)
   - [Test](#test)
   - [Continuous Integration](#continuous-integration)
+  - [Security Scanning](#security-scanning)
   - [Release](#release)
   - [Dependencies](#dependencies)
+- [GitHub Actions](#github-actions)
 - [Project Structure](#project-structure)
   - [Projects and Packages](#projects-and-packages)
   - [Directories](#directories)
@@ -339,15 +340,22 @@ dotnet list package --vulnerable --include-transitive
 
 ### Release
 
-The repository includes `release.sh`, which delegates to the upstream deployment script used by the project maintainer.
+Releases are produced by the `.github/workflows/github-release.yml` workflow when a GitHub release is published:
+
+1. The workflow determines the .NET version from `NuciNotifications.API/NuciNotifications.API.csproj` and installs the matching SDK.
+2. It removes the leading `v` from the release tag to obtain the release version.
+3. It downloads and executes `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/<DOTNET_VERSION>.sh`, which publishes self-contained archives for `linux-arm`, `linux-arm64`, `linux-x64`, `osx-arm64`, `osx-x64`, `win-arm64`, and `win-x64`.
+4. It uploads the resulting archives as assets of the published release.
+
+**Note:** The build step pipes a remotely hosted script into `bash`. Piping into `bash` is an intensely controversial topic. Please review any external scripts before running them in your environment!
+
+To initiate a release, publish a GitHub release for a `v`-prefixed tag:
 
 ```bash
-bash ./release.sh 1.1.2
+git tag v1.2.3
+git push origin v1.2.3
+gh release create v1.2.3 --title v1.2.3
 ```
-
-This script downloads and executes an external release helper from `https://raw.githubusercontent.com/hmlendea/deployment-scripts/master/release/dotnet/10.0.sh`.
-
-**Note:** Piping into `bash` is an intensely controversial topic. Please review any external scripts before running them in your environment!
 
 ### Dependencies
 
@@ -366,6 +374,14 @@ This script downloads and executes an external release helper from `https://raw.
 | `Moq` | `4.21.0` | Test | Provides test substitutes for SMTP and logging contracts. |
 | `NUnit` | `5.0.0` | Test | Defines and executes the unit-test suite. |
 | `NUnit3TestAdapter` | `6.4.0` | Test | Integrates NUnit discovery with the .NET test SDK. |
+
+## ⚙️ GitHub Actions
+
+| Workflow | Purpose | What it does |
+|----------|---------|--------------|
+| [.NET](https://github.com/hmlendea/nucinotifications-api/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests the solution on Ubuntu for pushes and pull requests targeting `master`. |
+| [Security](https://github.com/hmlendea/nucinotifications-api/blob/master/.github/workflows/security.yml) | Security scanning | Runs vulnerable-package detection and CodeQL analysis for C# on pushes, pull requests targeting `master`, and a weekly schedule, uploading results to GitHub Code Scanning. |
+| [GitHub Release](https://github.com/hmlendea/nucinotifications-api/blob/master/.github/workflows/github-release.yml) | Release packaging and publication | Determines the .NET version, builds self-contained archives for seven runtime identifiers when a release is published, and uploads them as release assets. |
 
 ## 🗂️ Project Structure
 
@@ -388,13 +404,13 @@ The solution separates the deployable API from its automated unit tests.
 | `NuciNotifications.API/Service` | Implements message construction, retry policy, and SMTP adaptation. |
 | `NuciNotifications.API/Logging` | Defines operation and metadata identifiers. |
 | `NuciNotifications.API.UnitTests/Service` | Contains focused service unit tests. |
-| `.github/workflows` | Defines continuous-integration automation. |
+| `.github/workflows` | Defines continuous-integration, security-scanning, and release automation. |
 
 ## 🏗️ Architecture
 
 NuciNotifications API uses a controller-service-adapter structure; the service builds each disposable email and its optional in-memory attachments before synchronous SMTP submission. PDF attachments retain their original bytes and use the `application/pdf` MIME type.
 
-See the [architecture documentation](./ARCHITECTURE.md) for the system context, principal components, runtime flows, ownership boundaries, dependencies, constraints, and extension points.
+See the [architecture documentation](./ARCHITECTURE.md) for the system context, principal components, runtime processes, ownership boundaries, dependencies, constraints, and extension points.
 
 ## 🛡️ Security
 
@@ -423,7 +439,7 @@ Comprehensive repository documentation is available in the [`docs/`](./docs/) di
 
 ## 📜 Code of Conduct
 
-This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
+See the [Code of Conduct](./CODE_OF_CONDUCT.md) for the standards of conduct expected in all project spaces.
 
 ## 🤝 Contributing
 
@@ -437,12 +453,13 @@ When doing so, please:
 - Revise the documentation when functionality changes
 - Properly test all modifications, including edge cases and error conditions
 - Add tests for additional or modified functionality
+- Raise a new [issue](https://github.com/hmlendea/nucinotifications-api/issues) for problems or suggestions
 
 See the [contributing guidelines](./CONTRIBUTING.md) for details on how to report issues, suggest enhancements, and submit changes.
 
 ## 💝 Project Engagement
 
-Discovered a problem or have a suggestion? [Open an issue](https://github.com/hmlendea/nucinotifications-api/issues)!
+Discovered a problem with NuciNotifications API or have a suggestion for it? [Open an issue](https://github.com/hmlendea/nucinotifications-api/issues)!
 
 If you find this project useful, consider [funding it](https://hmlendea.go.ro/funding) or starring ⭐️ it on GitHub!
 
@@ -451,4 +468,4 @@ If you find this project useful, consider [funding it](https://hmlendea.go.ro/fu
 ## 📄 License
 
 This project is being distributed under the `GNU General Public License v3.0`.
-See [LICENSE](./LICENSE) for further information.
+See [LICENSE](./LICENSE) for additional information.

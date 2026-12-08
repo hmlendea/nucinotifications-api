@@ -39,13 +39,13 @@ This repository contains:
 │  └── Authorization                                              │
 ├─────────────────────────────────────────────────────────────────┤
 │  EmailController (POST /Email)                                  │
-│  ├── API-key authorisation (NuciApiController.ProcessRequest)  │
+│  ├── API-key authorisation (NuciApiController.ProcessRequest)   │
 │  └── Delegates to IEmailService                                 │
 ├─────────────────────────────────────────────────────────────────┤
 │  EmailService (singleton)                                       │
 │  ├── Constructs MailMessage                                     │
 │  ├── Selects sender display name                                │
-│  ├── Logs delivery metadata (sender, recipient, subject)       │
+│  ├── Logs delivery metadata (sender, recipient, subject)        │
 │  ├── Invokes ISmtpClient synchronously                          │
 │  └── Retries on recognised timeout exceptions                   │
 ├─────────────────────────────────────────────────────────────────┤
@@ -92,13 +92,15 @@ NuciNotifications.slnx
 ├── NuciNotifications.API.UnitTests/
 │   ├── Service/                # EmailServiceTests.cs
 │   └── NuciNotifications.API.UnitTests.csproj
-├── .github/workflows/dotnet.yml
+├── .github/workflows/
+│   ├── dotnet.yml
+│   ├── github-release.yml
+│   └── security.yml
 ├── ARCHITECTURE.md
 ├── PRIVACY.md
 ├── SECURITY.md
 ├── README.md
-├── LICENSE
-└── release.sh
+└── LICENSE
 ```
 
 ## Documentation
