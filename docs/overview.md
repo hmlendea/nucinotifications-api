@@ -120,8 +120,8 @@ NuciNotifications.slnx
 | Runtime | .NET 10.0 |
 | Web Framework | ASP.NET Core |
 | SMTP | System.Net.Mail.SmtpClient |
-| Logging | NuciLog 1.2.1 / NuciLog.Core 3.1.0 |
-| Security | NuciAPI middleware packages, NuciSecurity.HMAC 4.1.3 |
-| Testing | NUnit 4.6.1, Moq 4.20.72 |
+| Logging | NuciLog 1.2.4 / NuciLog.Core 3.1.2 |
+| Security | NuciAPI middleware packages, NuciSecurity.HMAC 4.1.5 |
+| Testing | NUnit 5.0.0, Moq 4.21.0 |
 | CI | GitHub Actions (ubuntu-latest) |
 | Release | Self-contained single-file executables |

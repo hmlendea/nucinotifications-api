@@ -222,7 +222,7 @@ The repository does not assign a fixed inbound port; configure Kestrel or the ho
 |-------------|---------------|---------|----------|
 | SMTP server | Authenticated SMTP with TLS | Relays submitted plain-text email. | Yes |
 | NuciAPI packages | .NET 10 package versions declared by the API project | Provide request contracts, API-key authorisation, exception handling, logging, scanner protection, and replay protection. | Yes |
-| NuciLog | `NuciLog` 1.2.1 and `NuciLog.Core` 3.0.0 | Records structured request and delivery operations. | Yes |
+| NuciLog | `NuciLog` 1.2.4 and `NuciLog.Core` 3.1.2 | Records structured request and delivery operations. | Yes |
 
 ## 🔐 Authentication and Authorisation
 
@@ -353,19 +353,19 @@ This script downloads and executes an external release helper from `https://raw.
 
 | Package | Version | Scope | Purpose |
 |---------|---------|-------|---------|
-| `NuciAPI` | `3.5.1` | Runtime | Supplies shared API request and response contracts. |
-| `NuciAPI.Controllers` | `2.3.1` | Runtime | Supplies controller processing and API-key authorisation. |
-| `NuciAPI.Middleware` | `2.0.2` | Runtime | Supplies shared middleware contracts. |
-| `NuciAPI.Middleware.ExceptionHandling` | `1.0.1` | Runtime | Translates unhandled request exceptions. |
-| `NuciAPI.Middleware.Logging` | `1.0.1` | Runtime | Records HTTP request operations. |
-| `NuciAPI.Middleware.Security` | `1.0.5` | Runtime | Supplies scanner and replay protection. |
-| `NuciLog` | `1.2.1` | Runtime | Implements the configured structured logger. |
-| `NuciLog.Core` | `3.0.0` | Runtime | Supplies logging contracts and operation records. |
-| `NuciSecurity.HMAC` | `4.1.3` | Runtime | Defines HMAC field-order metadata. |
-| `Microsoft.NET.Test.Sdk` | `18.7.0` | Test | Hosts the .NET test process. |
-| `Moq` | `4.20.72` | Test | Provides test substitutes for SMTP and logging contracts. |
-| `NUnit` | `4.6.1` | Test | Defines and executes the unit-test suite. |
-| `NUnit3TestAdapter` | `6.2.0` | Test | Integrates NUnit discovery with the .NET test SDK. |
+| `NuciAPI` | `3.6.2` | Runtime | Supplies shared API request and response contracts. |
+| `NuciAPI.Controllers` | `2.3.2` | Runtime | Supplies controller processing and API-key authorisation. |
+| `NuciAPI.Middleware` | `2.0.4` | Runtime | Supplies shared middleware contracts. |
+| `NuciAPI.Middleware.ExceptionHandling` | `1.0.3` | Runtime | Translates unhandled request exceptions. |
+| `NuciAPI.Middleware.Logging` | `1.0.3` | Runtime | Records HTTP request operations. |
+| `NuciAPI.Middleware.Security` | `1.0.7` | Runtime | Supplies scanner and replay protection. |
+| `NuciLog` | `1.2.4` | Runtime | Implements the configured structured logger. |
+| `NuciLog.Core` | `3.1.2` | Runtime | Supplies logging contracts and operation records. |
+| `NuciSecurity.HMAC` | `4.1.5` | Runtime | Defines HMAC field-order metadata. |
+| `Microsoft.NET.Test.Sdk` | `18.12.0` | Test | Hosts the .NET test process. |
+| `Moq` | `4.21.0` | Test | Provides test substitutes for SMTP and logging contracts. |
+| `NUnit` | `5.0.0` | Test | Defines and executes the unit-test suite. |
+| `NUnit3TestAdapter` | `6.4.0` | Test | Integrates NUnit discovery with the .NET test SDK. |
 
 ## 🗂️ Project Structure
 
