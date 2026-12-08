@@ -540,7 +540,7 @@ public sealed class MyOperation : Operation
 
 **Location:** `NuciNotifications.API.UnitTests/Service/EmailServiceTests.cs`
 
-**Framework:** NUnit 4.6.1 + Moq 4.20.72
+**Framework:** NUnit 5.0.0 + Moq 4.21.0
 
 **Test Coverage:**
 

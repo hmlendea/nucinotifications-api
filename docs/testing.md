@@ -14,7 +14,7 @@ NuciNotifications.API.UnitTests/
 ```
 
 **Framework:** NUnit 5.0.0 + Moq 4.21.0
-**Test Runner:** NUnit3TestAdapter 6.3.1 + Microsoft.NET.Test.Sdk 18.11.0
+**Test Runner:** NUnit3TestAdapter 6.4.0 + Microsoft.NET.Test.Sdk 18.12.0
 **Target Framework:** net10.0
 
 ---

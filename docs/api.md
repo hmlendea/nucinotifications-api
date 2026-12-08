@@ -72,7 +72,7 @@ This attaches two text files containing `Solaire`. For a PDF, use a `.pdf` file 
   - `AttachmentsSignatureContent` (HmacOrder: 5, computed server-side; not a JSON input field)
 - **Order:** Fields are concatenated in HmacOrder (1, 2, 3, 4, 5). For non-empty `attachments`, the final value is the compact JSON array serialized with .NET `JsonSerializerOptions.Web`, preserving array order and using `fileName` then `content` for each entry. For example: `[{"fileName":"report.pdf","content":"JVBERi0xLjQ="}]`. Match .NET JSON escaping exactly when generating signatures in other languages. Null or empty arrays contribute an empty string.
 - **Attachment Signing:** `AttachmentsSignatureContent` provides a deterministic string for signing the complete array, including file names, contents, and ordering. It is derived from `attachments` and excluded from request JSON; clients must include the equivalent string when computing their HMAC.
-- **Algorithm:** The versioned `NuciSecurity.HMAC` 4.1.4 token format uses HMAC-SHA512, field separators, null markers, a length/checksum prefix, a static salt, and custom token encoding. It is not plain concatenation followed by standard HMAC-SHA256.
+- **Algorithm:** The versioned `NuciSecurity.HMAC` 4.1.5 token format uses HMAC-SHA512, field separators, null markers, a length/checksum prefix, a static salt, and custom token encoding. It is not plain concatenation followed by standard HMAC-SHA256.
 - **How to Compute:**
   1. Construct the complete `SendEmailRequest`, including attachments and any inherited request fields.
   2. Call `HmacEncoder.GenerateToken(request, apiKey)` from the pinned package.
@@ -110,7 +110,7 @@ string token = HmacEncoder.GenerateToken(request, apiKey);
 string encodedToken = Uri.EscapeDataString(token);
 ```
 
-The example uses `NuciSecurity.HMAC` and `System`. Non-.NET clients must reproduce the [versioned package signing contract](https://github.com/hmlendea/nucisecurity/blob/v4.1.4/NuciSecurity.HMAC/HmacEncoder.cs), including inherited request properties; the attachment JSON alone is not the complete signing input.
+The example uses `NuciSecurity.HMAC` and `System`. Non-.NET clients must reproduce the [versioned package signing contract](https://github.com/hmlendea/nucisecurity/blob/v4.1.5/NuciSecurity.HMAC/HmacEncoder.cs), including inherited request properties; the attachment JSON alone is not the complete signing input.
 
 ### Responses
 
