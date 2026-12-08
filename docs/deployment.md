@@ -61,20 +61,24 @@ publish/{rid}/
 
 ## Release Process
 
-The repository includes a release script that delegates to an external deployment script:
+Releases are produced by the `.github/workflows/github-release.yml` workflow, which runs when a GitHub release is published:
 
-```bash
-bash ./release.sh 1.2.3
-```
+1. Determines the .NET version from `NuciNotifications.API/NuciNotifications.API.csproj` and installs the matching SDK.
+2. Removes the leading `v` from the release tag to obtain the release version.
+3. Downloads `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/<DOTNET_VERSION>.sh`, which publishes and packages self-contained archives for `linux-arm`, `linux-arm64`, `linux-x64`, `osx-arm64`, `osx-x64`, `win-arm64`, and `win-x64`.
+4. Uploads the resulting archives as assets of the published release.
 
-**What release.sh does:**
-1. Downloads `https://raw.githubusercontent.com/hmlendea/deployment-scripts/master/release/dotnet/10.0.sh`
-2. Pipes it directly to `bash` with version argument
-3. The external script handles packaging, signing, GitHub Release creation, etc.
-
-**⚠️ Security Note:** The script downloads and executes remote code. Review the external script before running in production environments.
+**⚠️ Security Note:** The build step downloads and executes remote code. Review the external script before relying on it in production environments.
 
 **Release Artifacts:** Published to GitHub Releases as platform-specific archives.
+
+To initiate a release, publish a GitHub release for a `v`-prefixed tag:
+
+```bash
+git tag v1.2.3
+git push origin v1.2.3
+gh release create v1.2.3 --title v1.2.3
+```
 
 ---
 
